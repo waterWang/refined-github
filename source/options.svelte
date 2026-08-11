@@ -26,6 +26,7 @@
 	import VersionInfo from './options/version-info.svelte';
 
 	const {domain = 'default'} = $props();
+	const host = $derived(domain === 'default' ? 'github.com' : domain);
 	const enterprise = $derived(domain !== 'default');
 	const optionsStorageKey = $derived.by(() =>
 		domain === 'default' ? 'options' : 'options-' + domain
@@ -68,7 +69,7 @@
 				>the wiki.</a>
 			</p>
 			<p><strong>Token-less usage is not officially supported.</strong></p>
-			<TokenInput />
+			<TokenInput {host} />
 		</details>
 	</HandleExpand>
 
